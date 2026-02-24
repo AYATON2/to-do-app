@@ -9,23 +9,26 @@ function addTask() {
     const span = document.createElement("span");
     span.textContent = taskText;
 
-    // Toggle complete
-    span.addEventListener("click", function () {
-        span.classList.toggle("completed");
-        updateTaskStats();
-    });
+    // Create single button
+    const actionBtn = document.createElement("button");
+    actionBtn.textContent = "Complete";
+    actionBtn.classList.add("delete-btn"); // reuse CSS
 
-    const deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "Delete";
-    deleteBtn.classList.add("delete-btn");
-
-    deleteBtn.addEventListener("click", function () {
-        li.remove();
+    // Button click
+    actionBtn.addEventListener("click", function () {
+        if (!span.classList.contains("completed")) {
+            // Mark as complete
+            span.classList.add("completed");
+            actionBtn.textContent = "Delete";
+        } else {
+            // Delete task
+            li.remove();
+        }
         updateTaskStats();
     });
 
     li.appendChild(span);
-    li.appendChild(deleteBtn);
+    li.appendChild(actionBtn);
 
     document.getElementById("taskList").appendChild(li);
 
@@ -34,7 +37,7 @@ function addTask() {
     updateTaskStats();
 }
 
-// 🔥 New function
+// Task counter
 function updateTaskStats() {
     const tasks = document.querySelectorAll("#taskList li span");
     let completed = 0;
