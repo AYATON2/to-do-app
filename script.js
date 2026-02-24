@@ -1,3 +1,17 @@
+// Show toast message
+function showToast(message) {
+    const toastContainer = document.getElementById("toastContainer");
+    const toast = document.createElement("div");
+    toast.classList.add("toast");
+    toast.textContent = message;
+    toastContainer.appendChild(toast);
+
+    // Remove after 3 seconds
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
+}
+
 function addTask() {
     const input = document.getElementById("taskInput");
     const taskText = input.value.trim();
@@ -9,20 +23,20 @@ function addTask() {
     const span = document.createElement("span");
     span.textContent = taskText;
 
-    // Create single button
     const actionBtn = document.createElement("button");
     actionBtn.textContent = "Complete";
-    actionBtn.classList.add("delete-btn"); // reuse CSS
+    actionBtn.classList.add("delete-btn");
 
-    // Button click
     actionBtn.addEventListener("click", function () {
         if (!span.classList.contains("completed")) {
-            // Mark as complete
             span.classList.add("completed");
             actionBtn.textContent = "Delete";
+
+            // Modern toast
+            showToast(`Task "${taskText}" completed ✅`);
         } else {
-            // Delete task
             li.remove();
+            showToast(`Task "${taskText}" deleted 🗑️`);
         }
         updateTaskStats();
     });
@@ -31,7 +45,6 @@ function addTask() {
     li.appendChild(actionBtn);
 
     document.getElementById("taskList").appendChild(li);
-
     input.value = "";
 
     updateTaskStats();
@@ -43,9 +56,7 @@ function updateTaskStats() {
     let completed = 0;
 
     tasks.forEach(task => {
-        if (task.classList.contains("completed")) {
-            completed++;
-        }
+        if (task.classList.contains("completed")) completed++;
     });
 
     const total = tasks.length;
