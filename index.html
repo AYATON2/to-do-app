@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+        <h1>✨ My Tasks</h1>
+
+        <div class="input-container">
+            <input type="text" id="taskInput" placeholder="Add a new task...">
+            <button onclick="addTask()">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+
+        <!-- ✅ Task Indicator -->
+        <div class="task-stats">
+            <span>✅ <strong id="completedCount">0</strong> Completed</span>
+            <span> | </span>
+            <span>⏳ <strong id="pendingCount">0</strong> Pending</span>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
